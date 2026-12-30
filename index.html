@@ -11,10 +11,10 @@ button{border:0;background:#F2E1CD;color:#1A1512;font-weight:600;cursor:pointer}
 </style></head><body><form id="f"><label for="p">Password</label><input id="p" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="b">Open</button><p id="m" role="status"></p></form>
 <script>(function(){var $=function(i){return document.getElementById(i)},file=null,K="review-pass";
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
-function load(){return file||(file=fetch("review.bin").then(async function(r){if(!r.ok)throw Error("net");var n=+r.headers.get("content-length"),R=r.body.getReader(),a=[],k=0;for(;;){var c=await R.read();if(c.done)break;a.push(c.value);k+=c.value.length;if(n&&$("b")&&$("b").disabled)$("m").textContent="Loading "+Math.min(99,Math.round(100*k/n))+"%"}return new Uint8Array(await new Blob(a).arrayBuffer())}).catch(function(){file=null;throw Error("net")}))}
+function load(){return file||(file=fetch("review.bin?v=caaeeb74").then(async function(r){if(!r.ok)throw Error("net");var n=+r.headers.get("content-length"),R=r.body.getReader(),a=[],k=0;for(;;){var c=await R.read();if(c.done)break;a.push(c.value);k+=c.value.length;if(n&&$("b")&&$("b").disabled)$("m").textContent="Loading "+Math.min(99,Math.round(100*k/n))+"%"}return new Uint8Array(await new Blob(a).arrayBuffer())}).catch(function(){file=null;throw Error("net")}))}
 async function open(p,quiet){$("b").disabled=true;$("m").textContent="Loading";var t;
 try{var d=await load();$("m").textContent="Opening";var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(p)),"PBKDF2",false,["deriveKey"]);
-k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:d.slice(0,16),iterations:600000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:d.slice(0,16),iterations:2000000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
 var z;try{z=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(16,28)},k,d.slice(28))}catch(e){throw Error("pass")}
 t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
 catch(e){$("b").disabled=false;try{sessionStorage.removeItem(K)}catch(_){}$("m").textContent=quiet?"":e.message==="pass"?"That password is not right.":e.message==="net"?"The review did not load. Check the connection and try again.":"This browser is too old to open it. Update it, or use Chrome.";return}
