@@ -1,23 +1,47 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Review</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#15110E"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Review</title>
 <style>
 html{background:#15110E;color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#15110E;color:#F2E1CD;font-family:Inter,system-ui,sans-serif}
 form{width:min(320px,calc(100vw - 48px));display:flex;flex-direction:column;gap:12px;padding:24px 0}
 label{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
-input,button{box-sizing:border-box;width:100%;height:52px;border-radius:14px;font:inherit;font-size:17px}
+input,form button{box-sizing:border-box;width:100%;height:52px;border-radius:14px;font:inherit;font-size:17px}
 input{padding:0 16px;border:1px solid #8A7462;background:#1F1915;color:#F2E1CD}
-button{border:0;background:#F2E1CD;color:#1A1512;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+form button{border:0;background:#F2E1CD;color:#1A1512;font-weight:600;cursor:pointer}form button:disabled{opacity:.6}
 :focus-visible{outline:2px solid #F2E1CD;outline-offset:2px}p{margin:0;min-height:24px;font-size:15px;line-height:24px;color:#BFA58E}
+html.on,html.on body{overflow:hidden;height:100%;overscroll-behavior:none}html.on form{display:none}
+#box{position:fixed;left:0;top:0;transform-origin:0 0;background:#15110E}
+#box iframe{display:block;border:0;width:100%;height:100%}
+#fs{all:unset;position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}#fs[hidden]{display:none}
+#fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#t{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#15110E;transition:opacity .25s}#t[hidden]{display:none}#t.off{opacity:0}
+#t svg{width:168px;height:168px}#t .p{transform-origin:84px 84px;animation:turn 2.6s both}
+#t b{font-size:28px;line-height:1.2;letter-spacing:-.5px;text-align:center;max-width:260px}
+@keyframes turn{0%,22%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.15,1)}62%,100%{transform:rotate(-90deg)}}
 </style></head><body><form id="f"><label for="p">Password</label><input id="p" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="b">Open</button><p id="m" role="status"></p></form>
-<script>(function(){var $=function(i){return document.getElementById(i)},file=null,K="review-pass";
+<div id="t" hidden><svg viewBox="0 0 168 168" aria-hidden="true"><g class="p"><path d="M106.00 8.00L111.32 8.04L113.51 8.16L115.16 8.37L116.52 8.66L117.67 9.04L118.67 9.50L119.54 10.05L120.30 10.70L120.95 11.46L121.50 12.33L121.96 13.33L122.34 14.48L122.63 15.84L122.84 17.49L122.96 19.68L123.00 25.00L123.00 143.00L122.96 148.32L122.84 150.51L122.63 152.16L122.34 153.52L121.96 154.67L121.50 155.67L120.95 156.54L120.30 157.30L119.54 157.95L118.67 158.50L117.67 158.96L116.52 159.34L115.16 159.63L113.51 159.84L111.32 159.96L106.00 160.00L62.00 160.00L56.68 159.96L54.49 159.84L52.84 159.63L51.48 159.34L50.33 158.96L49.33 158.50L48.46 157.95L47.70 157.30L47.05 156.54L46.50 155.67L46.04 154.67L45.66 153.52L45.37 152.16L45.16 150.51L45.04 148.32L45.00 143.00L45.00 25.00L45.04 19.68L45.16 17.49L45.37 15.84L45.66 14.48L46.04 13.33L46.50 12.33L47.05 11.46L47.70 10.70L48.46 10.05L49.33 9.50L50.33 9.04L51.48 8.66L52.84 8.37L54.49 8.16L56.68 8.04L62.00 8.00Z" fill="none" stroke="#F2E1CD" stroke-width="5"/><path d="M93.00 18.00L93.29 18.01L93.59 18.06L93.87 18.13L94.15 18.23L94.41 18.35L94.67 18.51L94.90 18.68L95.12 18.88L95.32 19.10L95.49 19.33L95.65 19.59L95.77 19.85L95.87 20.13L95.94 20.41L95.99 20.71L96.00 21.00L96.00 21.00L95.99 21.29L95.94 21.59L95.87 21.87L95.77 22.15L95.65 22.41L95.49 22.67L95.32 22.90L95.12 23.12L94.90 23.32L94.67 23.49L94.41 23.65L94.15 23.77L93.87 23.87L93.59 23.94L93.29 23.99L93.00 24.00L75.00 24.00L74.71 23.99L74.41 23.94L74.13 23.87L73.85 23.77L73.59 23.65L73.33 23.49L73.10 23.32L72.88 23.12L72.68 22.90L72.51 22.67L72.35 22.41L72.23 22.15L72.13 21.87L72.06 21.59L72.01 21.29L72.00 21.00L72.00 21.00L72.01 20.71L72.06 20.41L72.13 20.13L72.23 19.85L72.35 19.59L72.51 19.33L72.68 19.10L72.88 18.88L73.10 18.68L73.33 18.51L73.59 18.35L73.85 18.23L74.13 18.13L74.41 18.06L74.71 18.01L75.00 18.00Z" fill="#F2E1CD"/></g></svg><b>Turn your phone sideways</b></div>
+<script>(function(){var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)},file=null,K="review-pass",phone=matchMedia("(pointer:coarse)").matches,box=null;
+var ask=root.requestFullscreen||root.webkitRequestFullscreen,can=!!ask&&!!(d.fullscreenEnabled||d.webkitFullscreenEnabled);
+function full(){return!!(d.fullscreenElement||d.webkitFullscreenElement)}
+function goFull(){if(!phone||!can||full())return;try{var p=ask.call(root,{navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function leaveFull(){if(full())try{var p=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function lock(){if(full())try{screen.orientation.lock("landscape").catch(function(){})}catch(e){}}
+// fills the screen; on a phone held upright (or with rotation locked) the slides themselves lie sideways
+function place(){if(!box)return;var W=innerWidth,H=innerHeight,s=box.style;if(phone&&H>W){s.width=H+"px";s.height=W+"px";s.transform="translateX("+W+"px) rotate(90deg)"}else{s.width=W+"px";s.height=H+"px";s.transform="none"}$("fs").hidden=!(phone&&can&&!full())}
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
-function load(){return file||(file=fetch("review.bin?v=caaeeb74").then(async function(r){if(!r.ok)throw Error("net");var n=+r.headers.get("content-length"),R=r.body.getReader(),a=[],k=0;for(;;){var c=await R.read();if(c.done)break;a.push(c.value);k+=c.value.length;if(n&&$("b")&&$("b").disabled)$("m").textContent="Loading "+Math.min(99,Math.round(100*k/n))+"%"}return new Uint8Array(await new Blob(a).arrayBuffer())}).catch(function(){file=null;throw Error("net")}))}
-async function open(p,quiet){$("b").disabled=true;$("m").textContent="Loading";var t;
-try{var d=await load();$("m").textContent="Opening";var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(p)),"PBKDF2",false,["deriveKey"]);
-k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:d.slice(0,16),iterations:2000000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
-var z;try{z=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(16,28)},k,d.slice(28))}catch(e){throw Error("pass")}
+function load(){return file||(file=fetch("review.bin?v=78f6418c").then(async function(r){if(!r.ok)throw Error("net");var n=+r.headers.get("content-length"),R=r.body.getReader(),a=[],k=0;for(;;){var c=await R.read();if(c.done)break;a.push(c.value);k+=c.value.length;if(n&&$("b").disabled)$("m").textContent="Loading "+Math.min(99,Math.round(100*k/n))+"%"}return new Uint8Array(await new Blob(a).arrayBuffer())}).catch(function(){file=null;throw Error("net")}))}
+function show(t){root.classList.add("on");box=d.createElement("div");box.id="box";var i=d.createElement("iframe");i.title="Review";i.allow="autoplay";
+box.innerHTML='<button type="button" id="fs" hidden aria-label="Full screen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5V2h4.5M11.500 2H16v4.500M16 11.500V16h-4.500M6.500 16H2v-4.500"/></svg></button>';
+box.insertBefore(i,box.firstChild);d.body.appendChild(box);$("fs").onclick=function(){goFull();setTimeout(lock,400)};
+["resize","orientationchange","fullscreenchange","webkitfullscreenchange"].forEach(function(e){addEventListener(e,place);d.addEventListener(e,place)});if(window.visualViewport)visualViewport.addEventListener("resize",place);
+place();var up=phone&&innerHeight>innerWidth,done=false;
+function start(){if(done)return;done=true;lock();setTimeout(function(){place();i.onload=function(){try{i.contentWindow.focus()}catch(e){}};i.src=URL.createObjectURL(new Blob([t],{type:"text/html"}));$("t").classList.add("off");setTimeout(function(){$("t").hidden=true},300)},full()?350:0)}
+if(up){$("t").hidden=false;$("t").onclick=start;setTimeout(start,2700)}else start()}
+async function open(p){$("b").disabled=true;$("m").textContent="Loading";goFull();var t;
+try{var a=await load();$("m").textContent="Opening";var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(p)),"PBKDF2",false,["deriveKey"]);
+k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:a.slice(0,16),iterations:2000000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+var z;try{z=await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(16,28)},k,a.slice(28))}catch(e){throw Error("pass")}
 t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
-catch(e){$("b").disabled=false;try{sessionStorage.removeItem(K)}catch(_){}$("m").textContent=quiet?"":e.message==="pass"?"That password is not right.":e.message==="net"?"The review did not load. Check the connection and try again.":"This browser is too old to open it. Update it, or use Chrome.";return}
-try{sessionStorage.setItem(K,p)}catch(e){}document.open();document.write(t);document.close()}
+catch(e){leaveFull();$("b").disabled=false;try{sessionStorage.removeItem(K)}catch(_){}$("m").textContent=e.message==="pass"?"That password is not right.":e.message==="net"?"The review did not load. Check the connection and try again.":"This browser is too old to open it. Update it, or use Chrome.";return}
+try{sessionStorage.setItem(K,p)}catch(e){}show(t)}
 $("f").addEventListener("submit",function(e){e.preventDefault();$("p").blur();open($("p").value)});
-var s=null;try{s=sessionStorage.getItem(K)}catch(e){}if(s)open(s,true);else load().catch(function(){})})()</script></body></html>
+try{$("p").value=sessionStorage.getItem(K)||""}catch(e){}load().catch(function(){})})()</script></body></html>
